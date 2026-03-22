@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Love Store 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+    color: white;
+    text-align: center;
+}
+
+/* Kalpler */
+.heart {
+    position: absolute;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh); }
+    100% { transform: translateY(110vh); }
+}
+
+/* Login */
+.box {
+    margin-top: 150px;
+    background: rgba(0,0,0,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+}
+
+.btn {
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+#yes { background: #4CAF50; color:white; }
+#no { background: #f44336; color:white; }
+
+#main { display:none; padding:40px; }
+
+/* MÜZİK */
+.music-card {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 350px;
+    margin: 30px auto;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* 🎵 BUTON */
+#playBtn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(45deg,#ff4d6d,#ff758f);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#progress {
+    width: 120px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// kalpler
+for(let i=0;i<40;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(10+Math.random()*20)+"px";
+ h.style.animationDuration=(3+Math.random()*5)+"s";
+ document.body.appendChild(h);
+}
+</script>
+
+<!-- LOGIN -->
+<div class="box" id="login">
+    <h1>Love Store ❤️</h1>
+    <input type="password" id="pass" placeholder="Şifre">
+    <br>
+    <button class="btn" onclick="check()">Giriş</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<h1>Benimle Çıkar Mısın? ❤️</h1>
+
+<img src="foto.jpg" style="width:80%; max-width:300px; border-radius:20px;">
+
+Aslında uzun zamandır sana söylemek
+istediğim bir şey var ama hep erteledim. Ne
+zaman söylesem diye düşündüm, ama galiba hiçbir zaman “mükemmel an” gelmiyor.
+
+Ortaokulda başka okula geçtiğimde “ziyarete geliyorum” diyordum ya… çoğu zaman aslında seni görmek için geliyordum. O zamanlar bile tam adını koyamasam da, sana karşı farklı şeyler hissettiğimi şimdi daha iyi anlıyorum.
+
+Seninle konuşmak, vakit geçirmek… hepsi bana iyi geliyor. Fark etmeden hayatımda önemli bir yerin oldu.
+
+Kendime çok “boş ver” dedim ama olmadı. İçimde tutmak daha zor geldi.
+
+O yüzden uzatmadan söyleyeyim;
+
+Ben seni seviyorum.
+
+Bunu sadece bilmeni istedim. Sende benimle olur musun?
+<p>Benimle bu hikayeye başlamak ister misin?</p>
+
+<div>
+    <button class="btn" id="yes" onclick="yesClick()">Evet 💖</button>
+    <button class="btn" id="no" onclick="noClick()">Hayır 😞</button>
+</div>
+
+<!-- MÜZİK -->
+<div class="music-card">
+
+<h3>🎵 Bizim Şarkımız, seni görünce aklıma bu şarkı geliyor</h3>
+
+<audio id="audio" src="seni-seviyorum.mp3"></audio>
+
+<div class="controls">
+    <button id="playBtn">🎵</button>
+    <span id="time">0:00</span>
+    <input type="range" id="progress" value="0">
+</div>
+
+</div>
+
+</div>
+
+<script>
+let password="seni seviyorum";
+
+function check(){
+ let val=document.getElementById("pass").value.trim().toLowerCase();
+ if(val===password){
+   login.style.display="none";
+   main.style.display="block";
+ } else alert("Yanlış şifre!");
+}
+
+function yesClick(){
+ main.innerHTML="<h1>Seni çok mutlu edeceğim ❤️</h1>";
+}
+
+function noClick(){
+ alert("Emin misin? 😢");
+}
+
+// 🎵 MÜZİK SİSTEMİ
+window.onload = function(){
+
+ let audio = document.getElementById("audio");
+ let btn = document.getElementById("playBtn");
+ let progress = document.getElementById("progress");
+ let time = document.getElementById("time");
+
+ btn.onclick = function(){
+    if(audio.paused){
+        audio.play().then(()=>{
+            btn.textContent="⏸️";
+        }).catch(()=>{
+            alert("Müzik başlatılamadı!");
+        });
+    } else {
+        audio.pause();
+        btn.textContent="🎵";
+    }
+ }
+
+ audio.ontimeupdate = function(){
+    progress.value = audio.currentTime;
+    time.textContent = format(audio.currentTime);
+ }
+
+ audio.onloadedmetadata = function(){
+    progress.max = audio.duration;
+ }
+
+ progress.oninput = function(){
+    audio.currentTime = progress.value;
+ }
+
+ audio.onended = function(){
+    btn.textContent="🎵";
+ }
+
+ function format(sec){
+    let m=Math.floor(sec/60);
+    let s=Math.floor(sec%60);
+    return m+":"+(s<10?"0"+s:s);
+ }
+}
+</script>
+
+</body>
+</html>
